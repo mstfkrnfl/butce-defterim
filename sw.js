@@ -1,8 +1,8 @@
 'use strict';
-const CACHE = 'butce-defterim-ios-v1';
+const CACHE = 'butce-defterim-ios-v2';
 const BASE = new URL('./', self.location.href);
 const INDEX = new URL('index.html', BASE).href;
-const ASSETS = ['index.html','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'].map(path => new URL(path, BASE).href);
+const ASSETS = ['index.html','sync.js','manifest.webmanifest','apple-touch-icon.png','icon-192.png','icon-512.png'].map(path => new URL(path, BASE).href);
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
 });
